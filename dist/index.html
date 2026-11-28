@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c54">
+  <meta name="description" content="Crie seu currículo gratuitamente pelo celular. Preencha no seu ritmo, acompanhe a prévia e baixe um PDF pronto para enviar. Sem cadastro.">
+  <meta property="og:title" content="Currículo na Mão — seu próximo passo começa aqui">
+  <meta property="og:description" content="Um jeito simples e gratuito de transformar sua história em um currículo. Sem cadastro, com PDF para baixar.">
+  <title>Currículo na Mão — seu próximo passo começa aqui</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/vendor/pdf-lib.min.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#editor">Pular para o formulário</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Currículo na Mão, início"><img src="/icon.svg" alt="" width="40" height="40"><span>currículo<span class="brand-bottom">na mão<span class="brand-dot">.</span></span></span></a>
+    <nav aria-label="Navegação principal"><button class="text-button" id="how-button">Como funciona</button><button class="text-button" id="about-button">Sobre o projeto</button><button class="outline-button install-button" id="install-button" hidden>Instalar aplicativo</button></nav>
+    <span class="header-note"><span class="small-spark" aria-hidden="true">✦</span> Gratuito, do começo ao PDF</span>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">MAIS ACESSO. NOVAS POSSIBILIDADES.</p><h1 id="page-title">Seu próximo passo<br>começa <span>com você.</span></h1><p class="intro-copy">Sua história tem valor. Vamos colocar ela no papel?<br class="desktop-break"> Crie um currículo claro, bonito e pronto para enviar.</p></div>
+      <div class="intro-note"><span class="intro-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 3h7l4 4v13H5V3h3Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 3v5h5M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.6"/></svg></span><div><strong>Do seu jeito, no seu tempo.</strong><p>Sem cadastro e sem cobrança.<br>Seus dados ficam neste aparelho.</p></div></div>
+    </section>
+
+    <div class="mobile-switch" role="group" aria-label="Alternar visualização"><button class="active" id="show-form" aria-pressed="true">Preencher currículo</button><button id="show-preview" aria-pressed="false">Ver prévia</button></div>
+
+    <section class="workspace" aria-label="Criador de currículo">
+      <aside class="steps-panel" aria-label="Etapas do currículo">
+        <div class="steps-heading"><span class="eyebrow">SEU CURRÍCULO</span><span id="step-fraction">1 de 5</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Etapas visitadas" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="progress"><div id="progress-fill"></div></div>
+        <nav id="steps" aria-label="Escolher etapa"></nav>
+        <div class="sidebar-bottom"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.5"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.5"/></svg><p>Seu currículo é seu.<br><span>Você decide o que compartilhar.</span></p></div>
+      </aside>
+
+      <div class="editor-column" id="editor" tabindex="-1">
+        <div class="editor-topline"><span id="step-caption">VAMOS NOS CONHECER</span><span class="time-note">No seu ritmo</span></div>
+        <h2 id="step-title">O começo da sua história</h2>
+        <p class="step-description" id="step-description">Conte como as pessoas podem entrar em contato com você.</p>
+        <form id="resume-form" novalidate><div id="fields"></div></form>
+        <div class="editor-actions"><button type="button" class="text-button back-button" id="back-button" hidden>Voltar</button><button type="button" class="primary-button" id="next-button">Continuar</button></div>
+        <div class="draft-option"><label><input type="checkbox" id="save-draft"><span>Lembrar meu currículo neste aparelho</span></label><p id="save-status" aria-live="polite">Ative apenas em um aparelho seu. Você pode apagar depois.</p></div>
+      </div>
+
+      <aside class="preview-column" id="preview-column" aria-labelledby="preview-heading">
+        <div class="preview-sticky"><div class="preview-toolbar"><div><span class="eyebrow" id="preview-heading">SEU CURRÍCULO, GANHANDO FORMA</span><p id="preview-status">Prévia em tempo real</p></div><button class="text-button" id="example-button">Ver exemplo</button></div>
+        <div class="preview-design-bar"><span id="preview-model">Moderno · Sem serifa</span><button class="text-button" id="customize-button">Personalizar</button></div>
+        <div class="preview-surface"><article class="resume-paper" id="resume-preview" aria-label="Prévia do currículo"></article></div>
+        <div class="preview-caption"><span class="paper-size" id="paper-format">A4 · PDF</span><p>A prévia é resumida. O PDF inclui todo o conteúdo e cria novas páginas quando necessário.</p></div></div>
+      </aside>
+    </section>
+
+    <section class="bottom-bar" aria-label="Ações adicionais"><p><span aria-hidden="true">✦</span> Uma oportunidade pode começar com uma página.</p><div><button class="text-button" id="backup-button">Guardar uma cópia dos dados</button><button class="text-button" id="import-button">Importar cópia</button><button class="text-button danger-link" id="clear-button">Apagar meus dados</button></div></section>
+    <section class="support-strip"><div><span class="support-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.3-8 11-8 11Z" stroke="currentColor" stroke-width="1.6"/></svg></span><p><strong>Conhece alguém procurando emprego?</strong><br>Compartilhe esta ferramenta e ajude no próximo passo.</p></div><button class="outline-button" id="share-button">Compartilhar aplicativo</button></section>
+  </main>
+
+  <footer><span>currículo na mão<span class="brand-dot">.</span></span><p>Um projeto de Pedro Henrique Alves Albuquerque</p><button class="text-button" id="privacy-button">Privacidade</button></footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="info-dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" aria-label="Fechar janela">×</button></div><div id="dialog-content"></div></dialog>
+  <input type="file" accept="application/json,.json" id="import-file" hidden>
+  <noscript><p class="noscript">Ative o JavaScript no navegador para preencher o currículo e gerar seu PDF.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name":"curriculo-na-mao",
+  "version":"1.1.0",
+  "private":true,
+  "type":"module",
+  "description":"Criador gratuito de currículos com geração de PDF no navegador e funcionamento offline.",
+  "scripts":{"check":"node --check dist/app.js && node --check dist/model.js && node --check dist/design.js && node --check dist/pdf.js && node --check dist/sw.js","test":"node --test scripts/smoke.test.mjs"},
+  "license":"MIT"
+}
